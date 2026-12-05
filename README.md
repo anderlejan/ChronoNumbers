@@ -4,6 +4,8 @@ A TOTP authenticator (two-factor codes, like Google Authenticator or Aegis) as a
 custom app. Your accounts live in the app's private folder in your own Peergos space – end-to-end encrypted by
 Peergos and, if you want, encrypted a second time with a master password.
 
+<p align="center"><img src="docs/screenshots/list.png" alt="ChronoNumbers with a few demo accounts and their current codes" width="340"></p>
+
 - Time-based one-time codes (RFC 6238): SHA1, SHA256 or SHA512, 6–8 digits, any period.
 - Add accounts by scanning a QR code from a picture file, or by typing the issuer and secret key.
 - Edit issuer, name, group, note and the advanced settings; show any account as a QR code to move it to another app.
@@ -18,6 +20,15 @@ Peergos and, if you want, encrypted a second time with a master password.
 The app needs one Peergos permission: **store app data** (its own private folder). It makes no network requests
 outside Peergos (the Peergos sandbox would block them anyway).
 
+## Screenshots
+
+<table>
+<tr><td align="center" valign="top" width="25%"><img src="docs/screenshots/grid.png" alt="Grid layout" width="220"><br><sub>Grid layout</sub></td><td align="center" valign="top" width="25%"><img src="docs/screenshots/masked.png" alt="Codes masked until you copy them" width="220"><br><sub>Codes masked until you copy them</sub></td><td align="center" valign="top" width="25%"><img src="docs/screenshots/add.png" alt="Adding an account" width="220"><br><sub>Adding an account</sub></td><td align="center" valign="top" width="25%"><img src="docs/screenshots/edit.png" alt="Editing an account" width="220"><br><sub>Editing an account</sub></td></tr>
+<tr><td align="center" valign="top" width="25%"><img src="docs/screenshots/qr.png" alt="An account as a QR code, to move it to another app" width="220"><br><sub>An account as a QR code, to move it to another app</sub></td><td align="center" valign="top" width="25%"><img src="docs/screenshots/settings.png" alt="Settings" width="220"><br><sub>Settings</sub></td><td align="center" valign="top" width="25%"><img src="docs/screenshots/locked.png" alt="Locked with a master password" width="220"><br><sub>Locked with a master password</sub></td><td></td></tr>
+</table>
+
+All accounts and codes in these pictures are made up for the demo.
+
 ## Install
 
 1. Download `ChronoNumbers-v<version>.zip` from the [latest release](../../releases/latest).
@@ -30,6 +41,36 @@ Peergos 1.38 and older cannot install from inside a ZIP: unpack it, upload the f
 `peergos-app.json` → **Install App**.
 
 Upgrading from 1.6.x: install the new ZIP over it – the vault file and the master password stay the same.
+
+## How to use
+
+**Add an account.** When a website offers two-factor authentication ("authenticator app"), it shows a QR code and
+usually the same secret as text. In ChronoNumbers press **+**, then either **Scan QR from Image File** (a screenshot
+or photo of that QR code) or type the issuer (e.g. the website's name) and the secret key. Then type the code
+ChronoNumbers shows into the website to finish the setup there. Keep the backup or recovery codes the website gives
+you – they are your way in if you ever lose the authenticator.
+
+**Use a code.** Click a code to copy it, then paste it where the website asks for it. The bar under each code shows
+how long it is still valid (usually 30 seconds); a new code follows automatically. The search box at the top filters
+by issuer or name.
+
+**Change, move or delete an account** with the small buttons on each account:
+- ✏️ **Edit** – issuer, name, group and a note. *Advanced* holds digits, period and algorithm: change them only when
+  the website says so (most use 6 digits, 30 seconds, SHA1).
+- **QR code** – shows the account as a QR code. Scan it with another authenticator app to move or copy the account
+  there. Anyone who sees this code can make your codes, so show it only to your own devices.
+- 🗑 **Delete** – removes the account from ChronoNumbers (it does not switch two-factor authentication off on the
+  website).
+
+**Settings** (⚙ top left): show or hide issuer, name and the buttons; mask codes until you copy them; font size;
+grid or list layout. *Data Management* imports accounts from an **Aegis** export (paste the unencrypted JSON) or from
+an encrypted ChronoNumbers export, and **Export Vault** gives you the accounts as text to copy – unencrypted in Aegis'
+format, or encrypted with your master password.
+
+**Master password.** *Settings → Security → Protect with a master password* encrypts the vault; ChronoNumbers then
+asks for the password each time it opens, and you can change it in the same place. There is no way to recover a
+forgotten password, so keep the websites' recovery codes, and from time to time keep an encrypted export somewhere
+safe.
 
 ## Development
 
